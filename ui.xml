@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<addon name="precise_plot_placer" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../stock_game/X4 Foundations/ui/core/addon.xsd">
+  <environment type="menus">
+    <file name="ui/place_decision.lua" />
+    <file name="ui/plot_mover.lua" />
+    <file name="ui/engine.lua" />
+    <file name="ui/plot_picker.lua" />
+    <file name="ui/map_view.lua" />
+    <file name="ui/plot_placer.lua" />
+    <file name="ui/precise_plot_placer.lua" />
+    <dependency name="ego_detailmonitorhelper" />
+  </environment>
+</addon>

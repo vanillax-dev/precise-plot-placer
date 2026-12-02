@@ -1,0 +1,22 @@
+# Python caches and test runs
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Editor and agent state
+.cursor/
+.vscode/
+.idea/
+
+# Packed release builds and staging
+ext_*.cat
+ext_*.dat
+dist/
+releases/
+*.zip
+*.rar
+
+# Local settings and secrets
+local.config.json
+.env
+.env.*

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<language id="49">
+  <page id="78200" title="Precise Plot Placer" descr="Precise Plot Placer" voice="no">
+    <!-- Manage Plots row -->
+    <t id="1">Sprungtor wählen</t>
+    <t id="2">Bauplatz wählen</t>
+    <t id="3">Abbrechen</t>
+    <t id="4">Bauplatz platzieren</t>
+    <t id="5">Achsen: Ziel</t>
+    <t id="6">Achsen: Welt</t>
+    <t id="7">X drehen</t>
+    <t id="8">Y drehen</t>
+    <t id="9">Z drehen</t>
+    <t id="10">Bauplatz verschieben</t>
+    <t id="11">Verschieben rückgängig</t>
+    <t id="12">Der Bauplatz konnte nicht dorthin verschoben werden.</t>
+    <t id="14">Diese Position ist nicht entdeckt.</t>
+    <t id="15">Fertig</t>
+    <t id="16">An Sprungtor ausrichten</t>
+    <t id="17">An Bauplatz ausrichten</t>
+  </page>
+</language>

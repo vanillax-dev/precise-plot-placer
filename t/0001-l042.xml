@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<language id="42">
+  <page id="78200" title="Precise Plot Placer" descr="Precise Plot Placer" voice="no">
+    <!-- Manage Plots row -->
+    <t id="1">Vybrat skokovou bránu</t>
+    <t id="2">Vybrat stavební prostor</t>
+    <t id="3">Zrušit</t>
+    <t id="4">Umístit stavební prostor</t>
+    <t id="5">Osy: Cíl</t>
+    <t id="6">Osy: Svět</t>
+    <t id="7">Otočit X</t>
+    <t id="8">Otočit Y</t>
+    <t id="9">Otočit Z</t>
+    <t id="10">Přesunout stavební prostor</t>
+    <t id="11">Vrátit přesun</t>
+    <t id="12">Stavební prostor tam nelze přesunout.</t>
+    <t id="14">Tato poloha není objevena.</t>
+    <t id="15">Hotovo</t>
+    <t id="16">Přichytit k bráně</t>
+    <t id="17">Přichytit ke stavebnímu prostoru</t>
+  </page>
+</language>

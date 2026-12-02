@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<language id="81">
+  <page id="78200" title="Precise Plot Placer" descr="Precise Plot Placer" voice="no">
+    <!-- Manage Plots row -->
+    <t id="1">ジャンプゲートを選択</t>
+    <t id="2">建築計画を選択</t>
+    <t id="3">キャンセル</t>
+    <t id="4">建築計画を設定</t>
+    <t id="5">軸: 目標</t>
+    <t id="6">軸: ワールド</t>
+    <t id="7">Xを回転</t>
+    <t id="8">Yを回転</t>
+    <t id="9">Zを回転</t>
+    <t id="10">建築計画を移動</t>
+    <t id="11">移動を元に戻す</t>
+    <t id="12">建築計画をそこへ移動できませんでした。</t>
+    <t id="14">その位置は未発見です。</t>
+    <t id="15">完了</t>
+    <t id="16">ゲートに合わせる</t>
+    <t id="17">建築計画に合わせる</t>
+  </page>
+</language>

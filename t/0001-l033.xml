@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<language id="33">
+  <page id="78200" title="Precise Plot Placer" descr="Precise Plot Placer" voice="no">
+    <!-- Manage Plots row -->
+    <t id="1">Choisir portail</t>
+    <t id="2">Choisir le tracé</t>
+    <t id="3">Annuler</t>
+    <t id="4">Placer le tracé</t>
+    <t id="5">Axes: Cible</t>
+    <t id="6">Axes: Monde</t>
+    <t id="7">Pivoter X</t>
+    <t id="8">Pivoter Y</t>
+    <t id="9">Pivoter Z</t>
+    <t id="10">Déplacer le tracé</t>
+    <t id="11">Annuler le déplacement</t>
+    <t id="12">Le tracé n'a pas pu être déplacé ici.</t>
+    <t id="14">Cette position n'est pas découverte.</t>
+    <t id="15">Terminé</t>
+    <t id="16">Aligner sur le portail</t>
+    <t id="17">Aligner sur le tracé</t>
+  </page>
+</language>

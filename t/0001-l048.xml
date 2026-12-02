@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<language id="48">
+  <page id="78200" title="Precise Plot Placer" descr="Precise Plot Placer" voice="no">
+    <!-- Manage Plots row -->
+    <t id="1">Wybierz bramę skokową</t>
+    <t id="2">Wybierz działkę</t>
+    <t id="3">Anuluj</t>
+    <t id="4">Umieść działkę</t>
+    <t id="5">Osie: Cel</t>
+    <t id="6">Osie: Świat</t>
+    <t id="7">Obróć X</t>
+    <t id="8">Obróć Y</t>
+    <t id="9">Obróć Z</t>
+    <t id="10">Przenieś działkę</t>
+    <t id="11">Cofnij przeniesienie</t>
+    <t id="12">Nie udało się przenieść działki w to miejsce.</t>
+    <t id="14">Ta pozycja nie została odkryta.</t>
+    <t id="15">Gotowe</t>
+    <t id="16">Przyciągnij do bramy</t>
+    <t id="17">Przyciągnij do działki</t>
+  </page>
+</language>

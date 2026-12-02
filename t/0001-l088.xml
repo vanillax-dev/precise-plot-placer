@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<language id="88">
+  <page id="78200" title="Precise Plot Placer" descr="Precise Plot Placer" voice="no">
+    <!-- Manage Plots row -->
+    <t id="1">選擇星門</t>
+    <t id="2">選擇規劃</t>
+    <t id="3">取消</t>
+    <t id="4">放置規劃</t>
+    <t id="5">軸: 目標</t>
+    <t id="6">軸: 世界</t>
+    <t id="7">旋轉 X</t>
+    <t id="8">旋轉 Y</t>
+    <t id="9">旋轉 Z</t>
+    <t id="10">移動規劃</t>
+    <t id="11">復原移動</t>
+    <t id="12">無法將規劃移動到該處。</t>
+    <t id="14">該位置尚未發現。</t>
+    <t id="15">完成</t>
+    <t id="16">對齊到星門</t>
+    <t id="17">對齊到規劃</t>
+  </page>
+</language>

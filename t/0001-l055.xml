@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<language id="55">
+  <page id="78200" title="Precise Plot Placer" descr="Precise Plot Placer" voice="no">
+    <!-- Manage Plots row -->
+    <t id="1">Escolher portal de salto</t>
+    <t id="2">Escolher terreno</t>
+    <t id="3">Cancelar</t>
+    <t id="4">Posicionar terreno</t>
+    <t id="5">Eixos: Alvo</t>
+    <t id="6">Eixos: Mundo</t>
+    <t id="7">Girar X</t>
+    <t id="8">Girar Y</t>
+    <t id="9">Girar Z</t>
+    <t id="10">Mover terreno</t>
+    <t id="11">Desfazer movimento</t>
+    <t id="12">Não foi possível mover o terreno para lá.</t>
+    <t id="14">Essa posição não foi descoberta.</t>
+    <t id="15">Concluído</t>
+    <t id="16">Encaixar no portal</t>
+    <t id="17">Encaixar no terreno</t>
+  </page>
+</language>

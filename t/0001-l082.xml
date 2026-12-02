@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<language id="82">
+  <page id="78200" title="Precise Plot Placer" descr="Precise Plot Placer" voice="no">
+    <!-- Manage Plots row -->
+    <t id="1">점프게이트 선택</t>
+    <t id="2">부지 선택</t>
+    <t id="3">취소</t>
+    <t id="4">부지 설정</t>
+    <t id="5">축: 대상</t>
+    <t id="6">축: 월드</t>
+    <t id="7">X 회전</t>
+    <t id="8">Y 회전</t>
+    <t id="9">Z 회전</t>
+    <t id="10">부지 이동</t>
+    <t id="11">이동 취소</t>
+    <t id="12">부지를 그곳으로 옮길 수 없습니다.</t>
+    <t id="14">그 위치는 발견되지 않았습니다.</t>
+    <t id="15">완료</t>
+    <t id="16">게이트에 맞추기</t>
+    <t id="17">부지에 맞추기</t>
+  </page>
+</language>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<language id="39">
+  <page id="78200" title="Precise Plot Placer" descr="Precise Plot Placer" voice="no">
+    <!-- Manage Plots row -->
+    <t id="1">Scegli portale</t>
+    <t id="2">Scegli lotto</t>
+    <t id="3">Annulla</t>
+    <t id="4">Piazza lotto</t>
+    <t id="5">Assi: Obiettivo</t>
+    <t id="6">Assi: Mondo</t>
+    <t id="7">Ruota X</t>
+    <t id="8">Ruota Y</t>
+    <t id="9">Ruota Z</t>
+    <t id="10">Sposta lotto</t>
+    <t id="11">Annulla spostamento</t>
+    <t id="12">Impossibile spostare il lotto lì.</t>
+    <t id="14">Quella posizione non è stata scoperta.</t>
+    <t id="15">Fatto</t>
+    <t id="16">Aggancia al portale</t>
+    <t id="17">Aggancia al lotto</t>
+  </page>
+</language>

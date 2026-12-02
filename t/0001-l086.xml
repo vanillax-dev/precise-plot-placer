@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<language id="86">
+  <page id="78200" title="Precise Plot Placer" descr="Precise Plot Placer" voice="no">
+    <!-- Manage Plots row -->
+    <t id="1">选择星门</t>
+    <t id="2">选择规划</t>
+    <t id="3">取消</t>
+    <t id="4">放置规划</t>
+    <t id="5">轴: 目标</t>
+    <t id="6">轴: 世界</t>
+    <t id="7">旋转 X</t>
+    <t id="8">旋转 Y</t>
+    <t id="9">旋转 Z</t>
+    <t id="10">移动规划</t>
+    <t id="11">撤销移动</t>
+    <t id="12">无法将规划移动到该处。</t>
+    <t id="14">该位置尚未发现。</t>
+    <t id="15">完成</t>
+    <t id="16">对齐到星门</t>
+    <t id="17">对齐到规划</t>
+  </page>
+</language>

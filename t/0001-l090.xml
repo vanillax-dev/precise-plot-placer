@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<language id="90">
+  <page id="78200" title="Precise Plot Placer" descr="Precise Plot Placer" voice="no">
+    <!-- Manage Plots row -->
+    <t id="1">Sıçrama geçidi seç</t>
+    <t id="2">Arsa seç</t>
+    <t id="3">İptal</t>
+    <t id="4">Arsa yerleştir</t>
+    <t id="5">Eksenler: Hedef</t>
+    <t id="6">Eksenler: Dünya</t>
+    <t id="7">X döndür</t>
+    <t id="8">Y döndür</t>
+    <t id="9">Z döndür</t>
+    <t id="10">Arsayı taşı</t>
+    <t id="11">Taşımayı geri al</t>
+    <t id="12">Arsa oraya taşınamadı.</t>
+    <t id="14">Bu konum keşfedilmedi.</t>
+    <t id="15">Tamam</t>
+    <t id="16">Geçide hizala</t>
+    <t id="17">Arsaya hizala</t>
+  </page>
+</language>

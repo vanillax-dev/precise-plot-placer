@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<language id="34">
+  <page id="78200" title="Precise Plot Placer" descr="Precise Plot Placer" voice="no">
+    <!-- Manage Plots row -->
+    <t id="1">Elegir puerta de salto</t>
+    <t id="2">Elegir parcela</t>
+    <t id="3">Cancelar</t>
+    <t id="4">Colocar parcela</t>
+    <t id="5">Ejes: Objetivo</t>
+    <t id="6">Ejes: Mundo</t>
+    <t id="7">Girar X</t>
+    <t id="8">Girar Y</t>
+    <t id="9">Girar Z</t>
+    <t id="10">Mover parcela</t>
+    <t id="11">Deshacer movimiento</t>
+    <t id="12">No se pudo mover la parcela allí.</t>
+    <t id="14">Esa posición no está descubierta.</t>
+    <t id="15">Listo</t>
+    <t id="16">Ajustar a la puerta</t>
+    <t id="17">Ajustar a la parcela</t>
+  </page>
+</language>

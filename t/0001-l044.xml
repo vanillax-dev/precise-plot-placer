@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<language id="44">
+  <page id="78200" title="Precise Plot Placer" descr="Precise Plot Placer" voice="no">
+    <!-- Manage Plots row -->
+    <t id="1">Select gate</t>
+    <t id="2">Select plot</t>
+    <t id="3">Cancel</t>
+    <t id="4">Place plot</t>
+    <t id="5">Axes: Target</t>
+    <t id="6">Axes: World</t>
+    <t id="7">Rotate X</t>
+    <t id="8">Rotate Y</t>
+    <t id="9">Rotate Z</t>
+    <t id="10">Move plot</t>
+    <t id="11">Undo move</t>
+    <t id="12">The plot could not be moved there.</t>
+    <t id="14">That position is not discovered.</t>
+    <t id="15">Done</t>
+    <t id="16">Snap to gate</t>
+    <t id="17">Snap to plot</t>
+  </page>
+</language>
