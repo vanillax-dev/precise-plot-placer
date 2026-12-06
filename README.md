@@ -31,4 +31,4 @@ Originally created by GoAhead (Critical_Orbit).
 
 MIT; see [LICENSE](LICENSE).
 
-Developed with AI assistance.
+Parts of this mod are developed with AI assistance.
