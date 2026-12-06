@@ -60,7 +60,7 @@ The player's own placed plots, empty or built, can be moved and turned. Both pan
 4. **Undo move** takes the plot back to where it stood when move mode began, before any snap, with the sliders at 0, and stays in move mode.
 5. **Done** keeps the plot where it is, ends move mode, and returns to the new-plot entry with nothing picked, ready to pick another plot or gate.
 6. **Cancel** takes the plot back to where it stood when move mode began, ends move mode, and returns to the new-plot entry with the plot still picked, so **Place plot** and **Move plot** work again.
-7. **Done** and **Cancel** wait until the last move has landed and settled. Choosing another plot in the list also ends move mode, keeping the position.
+7. **Done** and **Cancel** wait until the last move has landed and settled. Choosing another plot in the list also ends move mode, keeping the position. A map click on another of the player's plots is ignored in move mode (`onRenderTargetSelect_on_plot_pick` returns true before vanilla selects it), since 20 km boxes near each other make that click easy to hit by accident; clicks on the moved plot itself and on anything else go on to vanilla.
 8. **Place plot** opens the new plot in move mode too, so the sliders stay and shift it from where it was placed. **Undo move** and **Cancel** then return it there.
 
 In move mode the plot is vanilla's selected plot in the Manage Plots list. `UpdateMapBuildPlot` redraws only that plot, so a plot moved while it is not selected flickers, or vanishes until it moves again.

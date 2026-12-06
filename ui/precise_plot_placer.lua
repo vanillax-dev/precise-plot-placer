@@ -549,6 +549,24 @@ local function pick()
 	end
 end
 
+-- In move mode a map click on another of the player's plots would make vanilla select it and end the move. Plot
+-- boxes near each other make that easy to hit by accident, so such a click is swallowed: other plots are chosen in
+-- the list, or after Done. Clicks on the moved plot itself and on anything else go on to vanilla.
+local function ignoredInMoveMode()
+	if moving == nil or not (menu.plotData and menu.plotData.placed and isMoving(menu.plotData.component)) then
+		return false
+	end
+	local picked = engine.picked(menu.holomap)
+	if picked == 0 or engine.key(picked) == engine.key(moving) then
+		return false
+	end
+	if engine.isClass(picked, "station") and engine.isPlayerOwned(picked) then
+		engine.trace("map click on plot " .. engine.key(picked) .. " ignored: move mode on " .. engine.key(moving))
+		return true
+	end
+	return false
+end
+
 local function onRenderTargetSelect_on_plot_pick()
 	syncSession()
 	if engine.TRACE then
@@ -561,6 +579,10 @@ local function onRenderTargetSelect_on_plot_pick()
 	end
 	if pickMode then
 		guarded(pickMode .. " pick", pick)
+		return true
+	end
+	local ok, ignored = guarded("move mode click", ignoredInMoveMode)
+	if ok and ignored then
 		return true
 	end
 end
