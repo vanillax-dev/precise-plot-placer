@@ -83,6 +83,9 @@ local function syncSession()
 	if menu.holomap == sessionHolomap then
 		return
 	end
+	if engine.TRACE and moving ~= nil then
+		engine.trace("new map session: move mode on " .. engine.key(moving) .. " ends")
+	end
 	sessionHolomap = menu.holomap
 	pickMode = nil
 	selected = nil
@@ -305,7 +308,8 @@ local function addAxesToggle(sizeRowGroup, onToggle)
 end
 
 -- Six sliders showing values; onChanged(part, key, value) on every step, onConfirm() when a slider is let go.
-local function addTransformSliders(sizeRowGroup, values, onChanged, onConfirm)
+-- readOnly shows them without letting them be dragged.
+local function addTransformSliders(sizeRowGroup, values, onChanged, onConfirm, readOnly)
 	for _, spec in ipairs(TRANSFORM_SLIDERS) do
 		local part = spec.part
 		local key = spec.key
@@ -317,6 +321,7 @@ local function addTransformSliders(sizeRowGroup, values, onChanged, onConfirm)
 			start = values[part][key],
 			step = 1,
 			fromCenter = true,
+			readOnly = readOnly and true or false,
 			suffix = (part == "offset") and ReadText(1001, 108) or "\194\176",
 		}):setText(spec.textId and text(spec.textId) or spec.text, { fontsize = Helper.standardFontSize })
 		sliderRow[1].handlers.onSliderCellChanged = function(_, value)
@@ -418,6 +423,7 @@ local function addNewPlotRows(detailsTable, sizeRowGroup)
 	addAxesToggle(sizeRowGroup, function()
 		menu.refreshInfoFrame()
 	end)
+	-- The sliders shift and turn the cube from the picked gate or plot, so they stay read-only until one is picked.
 	addTransformSliders(sizeRowGroup, preview, function(part, key, value)
 		preview[part][key] = value
 	end, function()
@@ -427,7 +433,7 @@ local function addNewPlotRows(detailsTable, sizeRowGroup)
 			return
 		end
 		menu.refreshInfoFrame()
-	end)
+	end, selected == nil)
 	local ownPlot = selectedKind == "plot" and selected ~= nil and engine.isPlayerOwned(selected)
 	addCommandRows(sizeRowGroup, {
 		selectGate = function() return armPick("gate") end,
@@ -476,6 +482,7 @@ local function dropVanished()
 		selectedKind = nil
 	end
 	if moving ~= nil and not engine.exists(menu, moving) then
+		engine.trace("moved plot " .. engine.key(moving) .. " is gone: move mode ends")
 		moving = nil
 		pickMode = nil
 		mover.reset()
@@ -488,6 +495,13 @@ local function createPlotMode_after_size_sliders(detailsTable, sizeRowGroup, plo
 	ensureUpdateHook()
 	feeTable = nil
 	feeRow = nil
+	if engine.TRACE then
+		-- Which plot vanilla selected, as passed and as compared, and the plot in move mode.
+		engine.trace(string.format("panel: placed %s, component %s (key %s), moving %s, pick %s",
+			tostring(plotData.placed), tostring(plotData.component),
+			plotData.component and engine.key(plotData.component) or "none",
+			moving and engine.key(moving) or "none", tostring(pickMode)))
+	end
 	if plotData.placed then
 		if isMoving(plotData.component) then
 			-- A snap to a gate keeps the universe map until a gate is picked or the snap is cancelled.
@@ -500,11 +514,17 @@ local function createPlotMode_after_size_sliders(detailsTable, sizeRowGroup, plo
 		pickMode = nil
 		mapView.showPlotMap()
 		-- Another plot chosen in the list ends move mode.
+		if moving ~= nil then
+			engine.trace("another plot chosen: move mode on " .. engine.key(moving) .. " ends")
+		end
 		moving = nil
 		if plotData.component and engine.isPlayerOwned(plotData.component) then
 			addMoveOfferRows(sizeRowGroup, plotData.component)
 		end
 		return
+	end
+	if moving ~= nil then
+		engine.trace("new-plot entry chosen: move mode on " .. engine.key(moving) .. " ends")
 	end
 	moving = nil
 	addNewPlotRows(detailsTable, sizeRowGroup)
@@ -531,6 +551,14 @@ end
 
 local function onRenderTargetSelect_on_plot_pick()
 	syncSession()
+	if engine.TRACE then
+		-- What a map click hits before vanilla handles it; vanilla selects it if it is a station of the player's.
+		local picked = engine.picked(menu.holomap)
+		engine.trace(string.format("map click: picked %s (key %s, station %s, player %s), pick %s",
+			tostring(picked), picked ~= 0 and engine.key(picked) or "none",
+			tostring(engine.isClass(picked, "station")),
+			tostring(picked ~= 0 and engine.isPlayerOwned(picked)), tostring(pickMode)))
+	end
 	if pickMode then
 		guarded(pickMode .. " pick", pick)
 		return true
