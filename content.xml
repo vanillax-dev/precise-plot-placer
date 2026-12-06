@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<content id="precise_plot_placer" name="Precise Plot Placer" description="Places a 20 km station plot on a selected gate or plot." author="GoAhead, GamingShane" version="00102" date="2026-12-03" save="0" enabled="1">
-  <text language="44" name="Precise Plot Placer" description="Places a 20 km station plot on a selected gate or plot." author="GoAhead, GamingShane" />
-  <text language="49" name="Precise Plot Placer" description="Platziert einen 20 km Bauplatz auf einem ausgewählten Sprungtor oder Bauplatz." author="GoAhead, GamingShane" />
+<content id="precise_plot_placer" name="Precise Plot Placer" description="Places a 20 km station plot on a selected gate or plot." author="GamingShane" version="00102" date="2026-12-03" save="0" enabled="1">
+  <text language="44" name="Precise Plot Placer" description="Places a 20 km station plot on a selected gate or plot." author="GamingShane" />
+  <text language="49" name="Precise Plot Placer" description="Platziert einen 20 km Bauplatz auf einem ausgewählten Sprungtor oder Bauplatz." author="GamingShane" />
   <dependency version="700" optional="false" name="X4: Foundations" />
   <dependency id="ws_3477279743" optional="true" name="kuertee UI Extensions and HUD" />
   <dependency id="kuerteeUIExtensionsAndHUD" optional="true" name="kuertee UI Extensions and HUD" />

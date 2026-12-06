@@ -25,7 +25,7 @@ UI Extensions are enabled under Settings > Extensions, and restart the game if y
 
 ## Credits
 
-Created by GoAhead (Critical_Orbit). Maintained by GamingShane (Vanilla X).
+Originally created by GoAhead (Critical_Orbit).
 
 ## License
 
