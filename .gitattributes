@@ -16,3 +16,7 @@
 *.xpl binary
 *.ani binary
 *.zip binary
+
+# Mod files keep LF on checkout, so the release build matches the files tested in game.
+*.xml text eol=lf
+*.lua text eol=lf
