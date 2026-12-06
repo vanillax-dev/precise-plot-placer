@@ -28,8 +28,8 @@ To check the installation, open **Manage Plots** and select **Create new plot**.
 
 1. Open the map and **Manage Plots** in the sector you want to build in.
 2. Select **Create new plot**.
-3. Set **X**, **Y**, **Z**, and all three **Rotate** sliders to **0** for a plot centred directly on the gate.
-4. Click **Select gate**, then click the gate's map icon. The button changes to **Cancel** while picking is active.
+3. Click **Select gate**, then click the gate's map icon. The button changes to **Cancel** while picking is active.
+4. Set **X**, **Y**, **Z**, and all three **Rotate** sliders to **0** for a plot centred directly on the gate. On **Create new plot** these sliders can be changed only once a gate or plot is selected.
 5. Check the selected object's name and displayed licence fee.
 6. Click **Place plot**. The mod creates the cube and immediately opens it in move mode.
 7. Adjust its position or rotation if needed, then click **Done** to keep it.
@@ -69,7 +69,7 @@ Switching directly between **Select gate** and **Select plot** keeps the previou
 
 The added **X**, **Y**, and **Z** sliders move the centre relative to the reference. Each runs from **-100 to +100 km**, in **1 km** steps. They are separate from X4's six plot-size sliders.
 
-For a new plot, the reference is the selected gate or plot. In move mode, the reference is where your plot stood when that move session began.
+For a new plot, the reference is the selected gate or plot, and the sliders stay locked until one is selected. In move mode, the reference is where your plot stood when that move session began.
 
 A value of 10 means 10 km from the reference. Changing it to 15 means 15 km from the reference, rather than adding another 15 km.
 
