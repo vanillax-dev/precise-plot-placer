@@ -129,7 +129,7 @@ Returns the plot to the start of the current move session and exits move mode. T
 
 For a newly created plot, the starting position is where **Place plot** created it. Cancel keeps that plot.
 
-Selecting another plot in the list also leaves move mode and keeps the moved plot's position. Use **Done** or **Cancel** explicitly to finish a move before switching plots or closing the map. Reopening the map clears the temporary selection and move-session history.
+Selecting another plot in the list also leaves move mode and keeps the moved plot's position. Clicking another of your plots on the map does nothing while move mode is active, so a click near a neighbouring plot cannot end the move by accident. Use **Done** or **Cancel** explicitly to finish a move before switching plots or closing the map. Reopening the map clears the temporary selection and move-session history.
 
 ## 6. Licence fees and placement limits
 
