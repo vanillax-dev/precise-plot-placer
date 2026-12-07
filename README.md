@@ -29,7 +29,7 @@ full guide is in [PLAYER_MANUAL.md](PLAYER_MANUAL.md).
 - **Required:** X4: Foundations and a current version of kuertee UI Extensions and HUD. Older
   versions lack the two Manage Plots hooks this mod needs, and the controls do not appear.
 
-## Good to know
+## Notes
 
 - Licence fees work as in vanilla: in NPC space, buy the licence with **Buy licence** after
   placing or moving. In your own space there is no fee.
@@ -37,10 +37,13 @@ full guide is in [PLAYER_MANUAL.md](PLAYER_MANUAL.md).
 - Moves stay inside the plot's sector and need discovered space.
 - While you move a plot, clicks on your other plots on the map do nothing. Use the Manage Plots
   list to switch plots.
+- Safe to add to or remove from an existing save; plots you placed or moved stay where they are.
+
+## Known issues
+
 - In a few sectors with a dense nebula, such as Heretic's End, the map may show the plot
   jittering or leave ghost icons after a fast drag. The plot itself stays exactly where you put
   it, and the ghosts are gone after you save and reload. Drag slowly there to avoid it.
-- Safe to add to or remove from an existing save; plots you placed or moved stay where they are.
 
 ## Part of Vanilla X
 
