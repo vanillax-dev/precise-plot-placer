@@ -111,7 +111,11 @@ Moving an existing plot preserves its dimensions; it does not convert it into a 
 
 Both empty plots and plots containing built stations can be moved. Movement stays within the plot's sector and requires a discovered destination.
 
-While move mode is active, **Select gate**, **Select plot**, and **Place plot** are disabled.
+While move mode is active, **Place plot** is disabled, and **Select gate** and **Select plot** become **Snap to gate** and **Snap to plot**.
+
+### Snap to gate and Snap to plot
+
+Click **Snap to gate** or **Snap to plot**, then click a gate or another plot in the same sector. The plot's centre jumps onto that object, with its rotation. The sliders read zero there and move from it, and **Axes: Target** follows that object's axes. **Snap to plot** takes any plot, other factions' included. An object in another sector is refused. **Undo move** and **Cancel** still return to where the plot stood when the move session began.
 
 ### Done
 
