@@ -1,34 +1,50 @@
 # Precise Plot Placer
 
-An X4: Foundations mod. Place station plots exactly where you want them.
+An X4: Foundations mod. Place station plots exactly where you want them: create a 20 x 20 x 20 km
+plot lined up with a gate or another plot, set its position and rotation with sliders, or move
+one of your own plots, built station included, within its sector.
 
-Precise Plot Placer adds precise placement to **Manage Plots** on the map:
+## How to use it
 
-- Create a 20 x 20 x 20 km plot aligned with a gate or with an existing plot.
-- Adjust its position and rotation with sliders, relative to the gate or plot, or to the world axes.
-- Move one of your own plots, including a plot with a built station, within its sector.
+**Install:** subscribe to Precise Plot Placer on the Steam Workshop, or without Steam download
+[precise_plot_placer.zip](https://github.com/vanillax-dev/precise-plot-placer/releases/latest/download/precise_plot_placer.zip)
+and extract it into the X4 `extensions` folder, so that you get
+`extensions/precise_plot_placer/content.xml`. Use one or the other, not both.
 
-Station design and construction then continue through the game's normal station building.
-The full guide is in [PLAYER_MANUAL.md](PLAYER_MANUAL.md).
+**Place a plot:** open the map, go to **Manage Plots** and select **Create new plot**. Click
+**Select gate** or **Select plot**, then click the gate or plot on the map. Set the position and
+rotation sliders, then click **Place plot**. The new plot opens in move mode: adjust it if
+needed and click **Done**.
+
+**Move a plot:** select one of your plots in the Manage Plots list and click **Move plot**. The
+sliders move and turn it from where it stands. **Snap to gate** and **Snap to plot** put it
+onto a gate or another plot. **Done** keeps the new position; **Cancel** and **Undo move** take
+it back.
+
+Station design and construction then go on through the game's normal station building. The
+full guide is in [PLAYER_MANUAL.md](PLAYER_MANUAL.md).
 
 ## Requirements
 
-- X4: Foundations
-- Required: kuertee UI Extensions and HUD, a current version (it provides the two Manage Plots
-  hooks this mod needs; with an older version the controls do not appear)
+- **Required:** X4: Foundations and a current version of kuertee UI Extensions and HUD. Older
+  versions lack the two Manage Plots hooks this mod needs, and the controls do not appear.
 
-## Install
+## Good to know
 
-Extract the release into the X4 `extensions` folder, so that you get
-`extensions/precise_plot_placer/content.xml`. Then start X4, check that Precise Plot Placer and
-UI Extensions are enabled under Settings > Extensions, and restart the game if you changed them.
+- Licence fees work as in vanilla: in NPC space, buy the licence with **Buy licence** after
+  placing or moving. In your own space there is no fee.
+- A new plot is always a 20 km cube. Use the game's size sliders afterwards to change it.
+- Moves stay inside the plot's sector and need discovered space.
+- While you move a plot, clicks on your other plots on the map do nothing. Use the Manage Plots
+  list to switch plots.
+- Safe to add to or remove from an existing save; plots you placed or moved stay where they are.
 
-## Credits
+## Part of Vanilla X
+
+- [Documentation on vanillax.dev](https://vanillax.dev/precise-plot-placer/)
+- [Vanilla X Discord](https://discord.gg/xQAZjBNrJg) for questions and bug reports
+- Made by GamingShane. MIT licence, see [LICENSE](LICENSE).
 
 Originally created by GoAhead (Critical_Orbit).
-
-## License
-
-MIT; see [LICENSE](LICENSE).
 
 Parts of this mod are developed with AI assistance.
