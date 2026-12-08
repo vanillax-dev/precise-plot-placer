@@ -1,6 +1,6 @@
 # Precise Plot Placer - Player Manual
 
-For X4: Foundations · Mod version 1.02
+For X4: Foundations · Mod version 1.0.2
 
 Precise Plot Placer adds precise station-plot placement to **Manage Plots**. Create a **20 x 20 x 20 km** plot aligned with a gate or an existing plot, adjust its position and rotation, or move one of your own plots with its built station.
 
@@ -199,4 +199,4 @@ The numbers stayed the same but now use different axes. Choose the intended axes
 
 ---
 
-This manual describes the local version 1.02 implementation and its English control labels. Other language versions translate the controls. It was checked against the mod's source; it is not a claim of testing every operation in a live game.
+This manual describes the local version 1.0.2 implementation and its English control labels. Other language versions translate the controls. It was checked against the mod's source; it is not a claim of testing every operation in a live game.
