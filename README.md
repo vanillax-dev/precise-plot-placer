@@ -6,7 +6,8 @@ one of your own plots, built station included, within its sector.
 
 ## How to use it
 
-**Install:** subscribe to Precise Plot Placer on the Steam Workshop, or without Steam download
+**Install:** subscribe to Precise Plot Placer on the
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3855430884), or without Steam download
 [precise_plot_placer.zip](https://github.com/vanillax-dev/precise-plot-placer/releases/latest/download/precise_plot_placer.zip)
 and extract it into the X4 `extensions` folder, so that you get
 `extensions/precise_plot_placer/content.xml`. Use one or the other, not both.
