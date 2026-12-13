@@ -44,6 +44,8 @@ full guide is in [PLAYER_MANUAL.md](PLAYER_MANUAL.md).
 - In a few sectors with a dense nebula, such as Heretic's End, the map may show the plot
   jittering or leave ghost icons after a fast drag. The plot itself stays exactly where you put
   it, and the ghosts are gone after you save and reload. Drag slowly there to avoid it.
+- When you align a new plot to another plot, the map shows no preview of the new plot. It is
+  placed correctly when you press Place plot.
 
 ## Part of Vanilla X
 
