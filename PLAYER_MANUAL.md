@@ -2,7 +2,7 @@
 
 For X4: Foundations · Mod version 1.0.2
 
-Precise Plot Placer adds precise station-plot placement to **Manage Plots**. Create a **20 x 20 x 20 km** plot aligned with a gate or an existing plot, adjust its position and rotation, or move one of your own plots with its built station.
+Precise Plot Placer adds precise station-plot placement to **Manage Plots**. Create a **20 x 20 x 20 km** plot aligned with a gate, a navigation beacon or an existing plot, adjust its position and rotation, or move one of your own plots with its built station.
 
 The mod places plots. Design and construction continue through X4's normal station-building interface.
 
@@ -22,13 +22,13 @@ For Vortex, use an archive containing the `precise_plot_placer` folder. Enable t
 
 The placement controls need two Manage Plots hooks in UI Extensions (`createPlotMode_after_size_sliders` and `onRenderTargetSelect_on_plot_pick`). Current versions of kuertee UI Extensions and HUD include them; older versions do not, and then the controls do not appear. Update UI Extensions if you do not see them.
 
-To check the installation, open **Manage Plots** and select **Create new plot**. Below the standard size sliders, you should see the axes toggle, position and rotation sliders, and **Select gate**, **Select plot**, and **Place plot** controls.
+To check the installation, open **Manage Plots** and select **Create new plot**. Below the standard size sliders, you should see the axes toggle, position and rotation sliders, and **Select gate/beacon**, **Select plot**, and **Place plot** controls.
 
 ## 2. Quick start: place a plot on a gate
 
 1. Open the map and **Manage Plots** in the sector you want to build in.
 2. Select **Create new plot**.
-3. Click **Select gate**, then click the gate's map icon. The button changes to **Cancel** while picking is active.
+3. Click **Select gate/beacon**, then click the gate's map icon. The button changes to **Cancel** while picking is active.
 4. Set **X**, **Y**, **Z**, and all three **Rotate** sliders to **0** for a plot centred directly on the gate. On **Create new plot** these sliders can be changed only once a gate or plot is selected.
 5. Check the selected object's name and displayed licence fee.
 6. Click **Place plot**. The mod creates the cube and immediately opens it in move mode.
@@ -41,11 +41,13 @@ With all transforms at zero, the cube uses the gate's position, including its he
 
 ## 3. Choose a reference
 
-### Select gate
+### Select gate/beacon
 
-Click **Select gate**, then select a jump gate, inactive jump gate, or transorbital accelerator by its map icon. Clicking another valid gate replaces the selection.
+Click **Select gate/beacon**, then select a jump gate, inactive jump gate, transorbital accelerator, or navigation beacon by its map icon. Navigation beacons count whether you launched them or a mission or another mod placed them. Clicking another valid target replaces the selection.
 
-Ships, stations, empty space, highway tubes, anomalies, and wormholes are not gate targets. An invalid click leaves picking active and preserves any existing selection.
+A beacon is a small icon; if it is hard to click, zoom in on its sector. A beacon's own axes may not line up with anything useful: if the cube comes out tilted, use **Axes: World** (section 4). If a selected beacon is destroyed or collected, the selection is dropped and **Place plot** becomes inactive.
+
+Ships, stations, satellites, empty space, highway tubes, anomalies, and wormholes are not targets here. An invalid click leaves picking active and preserves any existing selection.
 
 ### Select plot
 
@@ -61,7 +63,7 @@ Selecting a plot and pressing **Place plot** creates a new 20 km cube relative t
 
 While a pick button reads **Cancel**, clicking it stops picking and clears the selected reference. **Place plot** becomes inactive until you select another target.
 
-Switching directly between **Select gate** and **Select plot** keeps the previous selection until you pick a new valid target. Confirm the name before using **Place plot**.
+Switching directly between **Select gate/beacon** and **Select plot** keeps the previous selection until you pick a new valid target. Confirm the name before using **Place plot**.
 
 ## 4. Position, rotation, and plot size
 
@@ -111,11 +113,11 @@ Moving an existing plot preserves its dimensions; it does not convert it into a 
 
 Both empty plots and plots containing built stations can be moved. Movement stays within the plot's sector and requires a discovered destination.
 
-While move mode is active, **Place plot** is disabled, and **Select gate** and **Select plot** become **Snap to gate** and **Snap to plot**.
+While move mode is active, **Place plot** is disabled, and **Select gate/beacon** and **Select plot** become **Snap to gate/beacon** and **Snap to plot**.
 
-### Snap to gate and Snap to plot
+### Snap to gate/beacon and Snap to plot
 
-Click **Snap to gate** or **Snap to plot**, then click a gate or another plot in the same sector. The plot's centre jumps onto that object, with its rotation. The sliders read zero there and move from it, and **Axes: Target** follows that object's axes. **Snap to plot** takes any plot, other factions' included. An object in another sector is refused. **Undo move** and **Cancel** still return to where the plot stood when the move session began.
+Click **Snap to gate/beacon** or **Snap to plot**, then click a gate, a navigation beacon or another plot in the same sector. The plot's centre jumps onto that object, with its rotation. The sliders read zero there and move from it, and **Axes: Target** follows that object's axes. **Snap to plot** takes any plot, other factions' included. An object in another sector is refused. **Undo move** and **Cancel** still return to where the plot stood when the move session began.
 
 ### Done
 
@@ -171,7 +173,7 @@ Check that the mod and kuertee UI Extensions and HUD are enabled. Select **Creat
 
 ### Place plot is greyed out
 
-Select a valid gate or plot and check that its name appears. Place plot is also disabled during move mode; finish that session first.
+Select a valid gate, beacon or plot and check that its name appears. A selected beacon that was destroyed or collected is dropped. Place plot is also disabled during move mode; finish that session first.
 
 ### Move plot is greyed out
 

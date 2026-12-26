@@ -11,7 +11,7 @@ The row exists only while the new-plot entry is selected in Manage Plots. It sit
 **Select gate** | selected object name and licence fee | **Place plot**
 
 1. **Select gate** arms map picking. The label switches to **Cancel**. Arming also ends the vanilla cursor-placement ghost, so the next map click cannot drop a second plot under the cursor. The vanilla **Create new plot** control stays.
-2. While picking is armed, a click on a jump gate, an inactive jump gate, or a transorbital accelerator selects that object. A later click on another valid object replaces the selection. A click on a ship, a station, or empty space does nothing and leaves picking armed.
+2. While picking is armed, a click on a jump gate, an inactive jump gate, a transorbital accelerator, or (since 1.1.0) a navigation beacon selects that object. Every beacon macro is class `navbeacon`, so launched, scripted and mod-placed beacons count alike; a beacon is anchored like a gate (its position and rotation, no plot center). A beacon can be destroyed or collected while picked: the panel drops the pick on its next build, and **Place plot** refuses a pick that is gone. A later click on another valid object replaces the selection. A click on a ship, a station, or empty space does nothing and leaves picking armed.
 3. **Cancel** ends picking and clears the current selection, so **Place plot** goes inactive. Clicking **Select gate** again re-arms picking. Switching straight to the other pick button keeps the selection until a new valid object is clicked.
 4. **Place plot** stays disabled until an object is selected. The middle of the row shows that object's name and the licence fee for a 20 km cube at that object. Player-owned space shows no fee.
 5. **Place plot** reserves the plot at the object. On success, picking disarms and the new plot is selected in the list. **Buy licence**, **Reset size**, and **Continue** are the vanilla controls for that plot. Placing another plot starts again at **Select gate**.
@@ -62,6 +62,7 @@ The player's own placed plots, empty or built, can be moved and turned. Both pan
 6. **Cancel** takes the plot back to where it stood when move mode began, ends move mode, and returns to the new-plot entry with the plot still picked, so **Place plot** and **Move plot** work again.
 7. **Done** and **Cancel** wait until the last move has landed and settled. Choosing another plot in the list also ends move mode, keeping the position. A map click on another of the player's plots is ignored in move mode (`onRenderTargetSelect_on_plot_pick` returns true before vanilla selects it), since 20 km boxes near each other make that click easy to hit by accident; clicks on the moved plot itself and on anything else go on to vanilla.
 8. **Place plot** opens the new plot in move mode too, so the sliders stay and shift it from where it was placed. **Undo move** and **Cancel** then return it there.
+9. The plot map does not draw a plot placed while it is shown; switching from the universe map to the plot map does. A gate or beacon is picked on the universe map, so placing switches back and the new plot shows. After a plot pick (on the plot map) the view goes to the universe map for 0.5 s and comes back (`map_view.lua` `presentPlaced`; since 1.1.0, replacing a 0.5 s bounce through another sector). Panel rebuilds in that time leave the map alone.
 
 In move mode the plot is vanilla's selected plot in the Manage Plots list. `UpdateMapBuildPlot` redraws only that plot, so a plot moved while it is not selected flickers, or vanishes until it moves again.
 
@@ -97,7 +98,7 @@ A moved plot's licence is left to vanilla. Its plot data prices a plot at the fe
 - `place_decision.lua`: pure placement sequence, and pose and ray math. Tested in `tests/test_place_decision.py`.
 - `plot_mover.lua`: pure state machine that moves the selected placed plot through a port table. Tested with a fake engine in `tests/test_plot_mover.py`.
 - `engine.lua`: every FFI call, and the mover's port.
-- `plot_picker.lua`: a map click to a gate or a plot.
+- `plot_picker.lua`: a map click to a gate, a navigation beacon or a plot.
 - `map_view.lua`: the pick map, the plot map, and the redraw after placing.
 - `plot_placer.lua`: placing the 20 km cube.
 - `precise_plot_placer.lua`: the Manage Plots rows and the map menu hooks.

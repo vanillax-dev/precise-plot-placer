@@ -1,7 +1,7 @@
 # Precise Plot Placer
 
 An X4: Foundations mod. Place station plots exactly where you want them: create a 20 x 20 x 20 km
-plot lined up with a gate or another plot, set its position and rotation with sliders, or move
+plot lined up with a gate, a navigation beacon or another plot, set its position and rotation with sliders, or move
 one of your own plots, built station included, within its sector.
 
 ## How to use it
@@ -13,13 +13,13 @@ and extract it into the X4 `extensions` folder, so that you get
 `extensions/precise_plot_placer/content.xml`. Use one or the other, not both.
 
 **Place a plot:** open the map, go to **Manage Plots** and select **Create new plot**. Click
-**Select gate** or **Select plot**, then click the gate or plot on the map. Set the position and
+**Select gate/beacon** or **Select plot**, then click the gate, beacon or plot on the map. Set the position and
 rotation sliders, then click **Place plot**. The new plot opens in move mode: adjust it if
 needed and click **Done**.
 
 **Move a plot:** select one of your plots in the Manage Plots list and click **Move plot**. The
-sliders move and turn it from where it stands. **Snap to gate** and **Snap to plot** put it
-onto a gate or another plot. **Done** keeps the new position; **Cancel** and **Undo move** take
+sliders move and turn it from where it stands. **Snap to gate/beacon** and **Snap to plot** put it
+onto a gate, a navigation beacon or another plot. **Done** keeps the new position; **Cancel** and **Undo move** take
 it back.
 
 Station design and construction then go on through the game's normal station building. The
@@ -45,8 +45,8 @@ full guide is in [PLAYER_MANUAL.md](PLAYER_MANUAL.md).
 - In a few sectors with a dense nebula, such as Heretic's End, the map may show the plot
   jittering or leave ghost icons after a fast drag. The plot itself stays exactly where you put
   it, and the ghosts are gone after you save and reload. Drag slowly there to avoid it.
-- When you align a new plot to another plot, the map shows no preview of the new plot. It is
-  placed correctly when you press Place plot.
+- The map shows no preview of a new plot before you press **Place plot**. The plot appears as soon
+  as you place it and opens in move mode, so you can still adjust it there.
 
 ## Part of Vanilla X
 

@@ -2,7 +2,7 @@
 --   place_decision.lua  pure placement, pose and licence decisions
 --   plot_mover.lua      moving and turning the selected placed plot
 --   engine.lua          every FFI call
---   plot_picker.lua     map click to gate or plot
+--   plot_picker.lua     map click to gate (or navigation beacon) or plot
 --   map_view.lua        pick map, plot map, and the redraw after placing
 --   plot_placer.lua     placing the 20 km cube
 local menu = Helper.getMenu("MapMenu")
@@ -54,7 +54,7 @@ local TRANSFORM_SLIDERS = {
 
 -- "gate" or "plot" while a pick button is armed.
 local pickMode = nil
--- The picked gate or plot the new cube is placed from, and its kind.
+-- The picked gate or plot the new cube is placed from, and its kind. A navigation beacon is picked as a gate.
 local selected = nil
 local selectedKind = nil
 -- Offset in km and turn in degrees of the new cube from the picked object.
@@ -117,7 +117,7 @@ local function previewPose(object)
 	)
 end
 
--- Where a gate stands, or a plot's center, with the object's own rotation.
+-- Where a gate or beacon stands, or a plot's center, with the object's own rotation.
 local function objectPose(object)
 	local center = { x = 0, y = 0, z = 0 }
 	if engine.isClass(object, "station") then
@@ -128,7 +128,8 @@ local function objectPose(object)
 end
 
 local function selectionText()
-	if selected == nil then
+	-- A beacon can be destroyed or collected while it is picked; the panel drops it on its next rebuild.
+	if selected == nil or not engine.exists(menu, selected) then
 		return ""
 	end
 	local name = engine.name(selected)
@@ -165,6 +166,13 @@ end
 
 -- A placed plot opens in move mode, so the offset and rotation sliders stay and shift it from where it landed.
 local function placeSelected()
+	-- The pick can be gone since the panel was built: a beacon destroyed or collected, a plot removed.
+	if selected == nil or not engine.exists(menu, selected) then
+		clearSelection()
+		PlaySound("ui_target_set_fail")
+		menu.refreshInfoFrame()
+		return
+	end
 	local pose = previewPose(selected)
 	local station = placer.place(engine.sectorOf(selected), pose, menu.plotData.set)
 	if not station then
@@ -257,7 +265,7 @@ local function afterMoveOf(component)
 	end
 end
 
--- Snap to gate and Snap to plot in move mode: arm picking a new anchor. The moved plot stays picked.
+-- Snap to gate (or beacon) and Snap to plot in move mode: arm picking a new anchor. The moved plot stays picked.
 local function armSnap(mode)
 	pickMode = (pickMode ~= mode) and mode or nil
 	menu.refreshInfoFrame()
@@ -268,7 +276,7 @@ local function armSnap(mode)
 	end
 end
 
--- A click while snapping: the moved plot jumps onto the gate or plot, which becomes its anchor.
+-- A click while snapping: the moved plot jumps onto the gate, beacon or plot, which becomes its anchor.
 local function snapPick()
 	local found
 	if pickMode == "gate" then
@@ -280,7 +288,7 @@ local function snapPick()
 	if not found or engine.key(found) == engine.key(moving) then
 		return
 	end
-	-- Moves stay inside the plot's own sector, so a gate or plot elsewhere is refused.
+	-- Moves stay inside the plot's own sector, so a gate, beacon or plot elsewhere is refused.
 	if engine.key(engine.sectorOf(found)) ~= engine.key(engine.sectorOf(moving)) then
 		PlaySound("ui_target_set_fail")
 		return
@@ -474,8 +482,8 @@ local function ensureUpdateHook()
 	menu.onUpdate = hookedUpdate
 end
 
--- A picked or moved plot can be removed with vanilla Remove plot. Its pick is then dropped, so Place plot and Move
--- plot never act on a plot that is gone.
+-- A picked or moved plot can be removed with vanilla Remove plot, and a picked beacon destroyed or collected. Its
+-- pick is then dropped, so Place plot and Move plot never act on an object that is gone.
 local function dropVanished()
 	if selected ~= nil and not engine.exists(menu, selected) then
 		selected = nil
