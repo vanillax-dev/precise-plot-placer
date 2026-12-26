@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.1.0 (unreleased)
+## 1.1.0 (2026-12-27)
 - Line plots up with navigation beacons. **Select gate/beacon** and, while moving a plot, **Snap to gate/beacon** now also take a navigation beacon, whether you launched it or a mission or another mod placed it. Drop a beacon where you want a station and build on it. (Requested on the Steam Workshop.)
 - A plot you line up with another plot now appears on the map as soon as you press **Place plot**, the same way as one lined up with a gate. The map briefly shows the galaxy view and comes straight back.
 - If a selected beacon is destroyed or collected, the selection is dropped instead of placing a plot at a position that no longer exists.
