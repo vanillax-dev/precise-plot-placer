@@ -1,4 +1,4 @@
--- Turns a map click into a gate or a plot. Needs PrecisePlotPlacer.engine and .decision.
+-- Turns a map click into a gate (or navigation beacon) or a plot. Needs PrecisePlotPlacer.engine and .decision.
 local PPP = _G.PrecisePlotPlacer or {}
 _G.PrecisePlotPlacer = PPP
 
@@ -111,7 +111,8 @@ function PPP.newPicker(menu)
 		return candidates[1].id
 	end
 
-	-- A jump gate, an inactive gate, or an accelerator under the click, else nil.
+	-- A jump gate, an inactive gate, an accelerator or a navigation beacon under the click, else nil. Every beacon
+	-- macro is class navbeacon, so the player's launched beacons and beacons placed by scripts or mods count alike.
 	function self.gate()
 		local picked = engine.picked(menu.holomap)
 		if picked == 0 then
@@ -120,6 +121,10 @@ function PPP.newPicker(menu)
 		local gate = engine.context(picked, "gate", true)
 		if gate ~= 0 then
 			return gate
+		end
+		local beacon = engine.context(picked, "navbeacon", true)
+		if beacon ~= 0 then
+			return beacon
 		end
 	end
 
