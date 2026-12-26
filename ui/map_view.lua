@@ -1,17 +1,18 @@
--- Which map the Manage Plots view shows: the universe map while picking a gate, the plot map otherwise.
+-- Which map the Manage Plots view shows: the universe map while picking a gate or beacon and briefly after placing
+-- from a plot pick, the plot map otherwise.
 -- Needs PrecisePlotPlacer.engine.
 local PPP = _G.PrecisePlotPlacer or {}
 _G.PrecisePlotPlacer = PPP
 
--- How long the plot map stays on another sector before it comes back, to force a full redraw of new plots.
-local BOUNCE_SECONDS = 0.5
+-- How long the universe map stays after a plot is placed from a plot pick, before the plot map comes back and draws it.
+local UNIVERSE_SECONDS = 0.5
 
 function PPP.newMapView(menu)
 	local engine = PPP.engine
 	local self = {}
 	-- True while the universe pick map is shown instead of the plot map.
 	local pickMap = false
-	-- Plot map waiting to come back after the bounce: { holomap, sector, mapstate, due }.
+	-- Plot map waiting to come back after the universe map: { holomap, sector, mapstate, due, onShown }.
 	local pending = nil
 
 	function self.reset()
@@ -19,8 +20,10 @@ function PPP.newMapView(menu)
 		pending = nil
 	end
 
-	-- The universe map can pick a gate. The plot map cannot, and it does not draw gates as targets.
+	-- The universe map can pick a gate or beacon. The plot map cannot, and it does not draw them as targets.
+	-- Arming a pick here ends a pending return to the plot map.
 	function self.showPickMap()
+		pending = nil
 		local mapstate = engine.mapState(menu.holomap)
 		engine.showUniverseMap(menu.holomap)
 		engine.setMapState(menu.holomap, mapstate)
@@ -28,9 +31,10 @@ function PPP.newMapView(menu)
 		pickMap = true
 	end
 
-	-- Back to the plot map after gate picking. Does nothing when the plot map is already shown.
+	-- Back to the plot map after gate picking. Does nothing when the plot map is already shown, or while the plot map
+	-- is about to come back by itself after placing (the panel rebuilds at once after Place plot).
 	function self.showPlotMap()
-		if not pickMap then
+		if not pickMap or pending then
 			return
 		end
 		engine.showPlotMap(menu.holomap, menu.currentsector)
@@ -45,35 +49,10 @@ function PPP.newMapView(menu)
 		pickMap = false
 	end
 
-	-- Prefer a sector of the same cluster so the forced redraw does not jump across the galaxy.
-	local function anotherSector(sector)
-		local current = engine.key(sector)
-		local function otherIn(sectors)
-			for _, candidate in ipairs(sectors or {}) do
-				local id = ConvertIDTo64Bit(candidate)
-				if id ~= 0 and tostring(id) ~= current then
-					return id
-				end
-			end
-		end
-		local cluster = engine.context(sector, "cluster", false)
-		if cluster ~= 0 then
-			local id = otherIn(GetSectors(ConvertStringToLuaID(tostring(cluster))))
-			if id then
-				return id
-			end
-		end
-		for _, candidate in ipairs(GetClusters(true) or {}) do
-			local id = otherIn(GetSectors(candidate))
-			if id then
-				return id
-			end
-		end
-	end
-
-	-- Shows a newly placed plot. From the universe map one switch to the plot map draws it. On the plot map
-	-- itself a new plot is drawn only after the map has shown another sector, so it bounces through one.
-	-- onShown runs once the plot map is back.
+	-- Shows a newly placed plot. The switch from the universe map to the plot map draws it (the path a gate pick
+	-- takes, since gates are picked on the universe map). The plot map itself does not draw a plot placed while it
+	-- is shown, so after a plot pick the view goes to the universe map first and comes back. onShown runs once the
+	-- plot map is back.
 	function self.presentPlaced(sector, onShown)
 		if menu.holomap == 0 or sector == 0 then
 			pickMap = false
@@ -84,15 +63,9 @@ function PPP.newMapView(menu)
 			showPlotMapIn(sector)
 			return onShown()
 		end
-		local other = anotherSector(sector)
-		if other == nil then
-			showPlotMapIn(sector)
-			return onShown()
-		end
 		local mapstate = engine.mapState(menu.holomap)
-		engine.showPlotMap(menu.holomap, other)
-		menu.applyFilterSettings()
-		pending = { holomap = menu.holomap, sector = sector, mapstate = mapstate, due = engine.now() + BOUNCE_SECONDS, onShown = onShown }
+		self.showPickMap()
+		pending = { holomap = menu.holomap, sector = sector, mapstate = mapstate, due = engine.now() + UNIVERSE_SECONDS, onShown = onShown }
 	end
 
 	-- Call once per frame.
@@ -102,7 +75,7 @@ function PPP.newMapView(menu)
 			return
 		end
 		pending = nil
-		-- The map may have closed or left plot mode while the bounce waited.
+		-- The map may have closed or left plot mode while the universe map was shown.
 		if menu.holomap == 0 or job.holomap ~= menu.holomap or menu.mode ~= "selectbuildlocation" then
 			return
 		end
